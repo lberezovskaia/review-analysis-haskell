@@ -1,0 +1,14 @@
+resolver: lts-21.25
+
+packages:
+- .
+
+system-ghc: true
+install-ghc: false
+compiler: ghc-9.6.7
+
+ghc-options:
+  "$everything": -optl-Wl,--no-insert-timestamp
+
+build:
+  executable-stripping: false

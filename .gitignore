@@ -1,0 +1,18 @@
+# Haskell / Stack
+.stack-work/
+dist/
+
+# Компиляция
+*.hi
+*.o
+
+# Временные файлы
+*.log
+
+# Системные файлы
+.DS_Store
+Thumbs.db
+
+# Python
+__pycache__/
+*.pyc
