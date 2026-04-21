@@ -13,12 +13,17 @@ main = do
 
   today <- utctDay <$> getCurrentTime
 
-  products <- loadProducts "data/products.txt"
-  reviews  <- loadReviews "data/reviews.txt"
-  dict     <- loadDict "data/dictionary.txt"
+  productsE <- loadProducts "data/products.txt"
+  reviewsE  <- loadReviews "data/reviews.txt"
+  dictE     <- loadDict "data/dictionary.txt"
 
-  let grouped = groupReviews reviews
-  result <- generateAllReportsSorted today dict products grouped
+  case (productsE, reviewsE, dictE) of
+    (Right products, Right reviews, Right dict) -> do
+      let grouped = groupReviews reviews
+      result <- generateAllReportsSorted today dict products grouped
+      writeFileUtf8 "output/output.txt" result
+      putStrLn "The result was successfully written to a file output.txt"
 
-  writeFileUtf8 "output/output.txt" result
-  putStrLn "The result was successfully written to a file output.txt"
+    (Left err, _, _) -> putStrLn ("Products error: " ++ err)
+    (_, Left err, _) -> putStrLn ("Reviews error: " ++ err)
+    (_, _, Left err) -> putStrLn ("Dictionary error: " ++ err)

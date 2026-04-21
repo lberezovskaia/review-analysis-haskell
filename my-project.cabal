@@ -17,7 +17,12 @@ executable my-project-exe
   default-language:    Haskell2010
 
 library
-  exposed-modules:     Lib
+  exposed-modules:
+    Lib
+    Types
+    IOUtils
+    TextProcessing
+    Analysis
   hs-source-dirs:      src
   build-depends:
       base >=4.7 && <5,
