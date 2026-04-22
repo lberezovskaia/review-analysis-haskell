@@ -3,6 +3,8 @@
 module Analysis
   ( dateWeight,
     repeatWords,
+    wordScoresWithNegation,
+    taggedWordsWithNegation,
     scoreReview,
     normalizeScore,
     calculateProductScore,
@@ -59,8 +61,8 @@ wordScoresWithNegation (Dictionary dict) toks = go toks
 taggedWordsWithNegation :: Dictionary -> [T.Text] -> [(T.Text, Sentiment)]
 taggedWordsWithNegation (Dictionary dict) toks = go toks
   where
-    invert Positive = Negative
-    invert Negative = Positive
+    invert Положительная = Отрицательная
+    invert Отрицательная = Положительная
 
     go (neg:w:rest)
       | neg == "не" =
@@ -78,7 +80,7 @@ scoreReview dict r = do
   filtered <- tokenize (text r)
   let matched = wordScoresWithNegation dict filtered
       base = if null matched then 0 else sum matched / fromIntegral (length matched)
-      confidence = 0.6 + 0.4 * min 1.0 (fromIntegral (length matched) / 3)
+      confidence = 0.5 + 0.5 * min 1.0 (fromIntegral (length matched) / 3.0)
       penalty = repeatWords (text r)
   return $ base * confidence * penalty
 
@@ -134,9 +136,9 @@ bestReview today dict rs =
 formatProductReport :: Day -> Dictionary -> Product -> [Review] -> IO String
 formatProductReport today dict p rs = do
   score <- calculateProductScore today dict rs
-  best  <- bestReview today dict rs
-  pos   <- topWords dict Positive rs
-  neg   <- topWords dict Negative rs
+  best <- bestReview today dict rs
+  pos <- topWords dict Положительная rs
+  neg <- topWords dict Отрицательная rs
   return $ unlines $
        [ "[" ++ T.unpack (description p) ++ "]",
          "Рейтинг: " ++ printf "%.2f" (normalizeScore score),

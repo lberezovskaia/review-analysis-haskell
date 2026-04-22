@@ -1,13 +1,25 @@
-# Haskell / Stack
 .stack-work/
 dist/
+dist-newstyle/
+.cabal-sandbox/
 
 # Компиляция
 *.hi
 *.o
+*.dyn_hi
+*.dyn_o
 
-# Временные файлы
+# Логи
 *.log
+
+# Временные файлы редакторов
+*.swp
+*.tmp
+*.bak
+*~
+
+# VS Code
+.vscode/
 
 # Системные файлы
 .DS_Store
@@ -16,3 +28,6 @@ Thumbs.db
 # Python
 __pycache__/
 *.pyc
+
+# Результаты работы программы
+output/*.txt

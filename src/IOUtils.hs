@@ -38,7 +38,7 @@ loadProducts fp = do
     parseLine l =
       case T.splitOn "|" l of
         [a,b] -> Right $ Product (T.strip a) (T.strip b)
-        _     -> Left "Invalid product format."
+        _ -> Left "Invalid product format."
 
 loadReviews :: FilePath -> IO (Either String [Review])
 loadReviews fp = do
@@ -82,8 +82,8 @@ loadDict fp = do
     parsePolarity :: T.Text -> Either String Sentiment
     parsePolarity p =
       case T.toLower p of
-        "pos" -> Right Positive
-        "neg" -> Right Negative
+        "pos" -> Right Положительная
+        "neg" -> Right Отрицательная
         _     -> Left "Invalid polarity"
 
     findDuplicate :: [Characteristic] -> Maybe T.Text
@@ -93,5 +93,5 @@ loadDict fp = do
       in fst <$> safeHead [(w, c) | (w, c) <- Map.toList counts, c > 1]
 
     safeHead :: [a] -> Maybe a
-    safeHead []    = Nothing
+    safeHead [] = Nothing
     safeHead (x:_) = Just x

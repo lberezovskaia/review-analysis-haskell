@@ -14,7 +14,7 @@ data Product = Product
   { productId :: T.Text,
     description :: T.Text }
 
-data Sentiment = Positive | Negative deriving (Show, Eq)
+data Sentiment = Положительная | Отрицательная deriving (Show, Eq)
 
 data Characteristic = Characteristic
   { word :: T.Text,
